@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Online Feedback Form</title>
+<style>
+body{font-family:Arial;margin:20px;background:#eef;text-align:center}
+form{background:#fff;border:1px solid #ccc;padding:15px;max-width:400px;margin:auto;text-align:left}
+label{display:block;margin-top:8px}
+input,select,textarea{width:100%;padding:6px;box-sizing:border-box}
+textarea{height:70px}
+button{margin-top:12px;padding:8px 14px;background:#06c;color:#fff;border:0;cursor:pointer}
+button:hover{background:#048}
+#welcome{color:#070;font-weight:bold}
+#selected{color:#06c}
+</style>
+</head>
+<body onload="$('welcome').textContent='Welcome to Customer Feedback Portal'">
+<h1>Online Feedback Form</h1>
+<p id="welcome"></p>
+<form onsubmit="return validate()">
+<label>Customer Name</label><input id="name">
+<label>Email ID</label><input id="email" type="email">
+<label>Feedback Category</label>
+<select id="category" onchange="$('selected').textContent='Selected category: '+this.value">
+<option value="">-- Select --</option>
+<option>Service</option>
+<option>Product</option>
+<option>Support</option>
+</select>
+<p id="selected"></p>
+<label>Feedback Message</label><textarea id="message"></textarea>
+<button onclick="alert('Thank you for sharing your feedback')">Submit</button>
+</form>
+<script>
+const $=id=>document.getElementById(id);
+function validate(){
+ if($("name").value.trim()===""||$("email").value.trim()===""||$("category").value===""||$("message").value.trim()===""){
+  alert("Please fill all the fields");
+  return false;
+ }
+ alert("Feedback submitted successfully");
+ return false;
+}
+</script>
+</body>
+</html>

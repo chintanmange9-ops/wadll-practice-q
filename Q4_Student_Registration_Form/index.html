@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Student Registration</title>
+<style>
+body{font-family:Arial;margin:20px;background:#eef;text-align:center}
+form{background:#fff;border:1px solid #ccc;padding:15px;max-width:350px;margin:auto;text-align:left}
+label{display:block;margin-top:8px}
+input,select{width:100%;padding:6px;box-sizing:border-box}
+button{margin-top:12px;padding:8px 14px;background:#06c;color:#fff;border:0;cursor:pointer}
+button:hover{background:#048}
+#welcome{color:#070;font-weight:bold}
+#selected{color:#06c}
+</style>
+</head>
+<body onload="$('welcome').textContent='Welcome to Student Registration'">
+<h1>Student Registration Form</h1>
+<p id="welcome"></p>
+<form onsubmit="return validate()">
+<label>Student Name</label><input id="name">
+<label>Email ID</label><input id="email" type="email">
+<label>Course</label>
+<select id="course" onchange="$('selected').textContent='Selected course: '+this.value">
+<option value="">-- Select --</option>
+<option>BCA</option>
+<option>BBA</option>
+<option>B.Tech</option>
+<option>MBA</option>
+</select>
+<p id="selected"></p>
+<button onclick="alert('Submit button clicked')">Submit</button>
+</form>
+<script>
+const $=id=>document.getElementById(id);
+function validate(){
+ if($("name").value.trim()===""||$("email").value.trim()===""){
+  alert("Student name and email are required");
+  return false;
+ }
+ alert("Form submitted successfully");
+ return false;
+}
+</script>
+</body>
+</html>

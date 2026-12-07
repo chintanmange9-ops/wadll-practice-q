@@ -1,0 +1,23 @@
+# GitHub push: only track the Word file and the Q1-Q14 folders
+# Everything else is ignored
+
+# Ignore everything by default
+*
+
+# Keep the Word document
+!WADL_Questions_prac.docx
+
+# Keep question folders
+!Q*/
+
+# Keep contents of question folders
+!Q*/**
+
+# Ignore node_modules inside question folders
+Q*/node_modules/
+
+# Ignore lock files inside question folders
+Q*/package-lock.json
+
+# Ignore log files
+*.log

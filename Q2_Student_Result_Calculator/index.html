@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Student Result Calculator</title>
+<style>
+body{font-family:Arial;margin:20px;background:#f2f2f2}
+h1{text-align:center;color:#1f3a5f}
+.box{background:#fff;border:1px solid #ccc;border-radius:6px;padding:15px;max-width:400px;margin:auto}
+label{display:block;margin-top:8px}
+input{width:100%;padding:6px;box-sizing:border-box}
+button{margin-top:12px;padding:8px 14px;background:#1f3a5f;color:#fff;border:0;cursor:pointer}
+button:hover{background:#2c5282}
+table{width:100%;border-collapse:collapse;margin-top:15px}
+th,td{border:1px solid #ccc;padding:6px;text-align:left}
+.pass{color:green;font-weight:bold}
+.fail{color:red;font-weight:bold}
+#error{color:red}
+</style>
+</head>
+<body>
+<h1>Student Result Calculator</h1>
+<div class="box">
+<form onsubmit="return calc()">
+<label>Subject 1 Marks (0-100)</label><input id="m1">
+<label>Subject 2 Marks (0-100)</label><input id="m2">
+<label>Subject 3 Marks (0-100)</label><input id="m3">
+<label>Subject 4 Marks (0-100)</label><input id="m4">
+<label>Subject 5 Marks (0-100)</label><input id="m5">
+<button>Calculate Result</button>
+</form>
+<p id="error"></p>
+<div id="result" style="display:none">
+<table>
+<tr><th>Total Marks (out of 500)</th><td id="total"></td></tr>
+<tr><th>Percentage</th><td id="percentage"></td></tr>
+<tr><th>Grade</th><td id="grade"></td></tr>
+<tr><th>Result</th><td id="status"></td></tr>
+</table>
+</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+function calc(){
+ let marks=[],total=0;
+ for(let i=1;i<=5;i++){
+  let v=$("m"+i).value.trim();
+  if(v===""||isNaN(v)||Number(v)<0||Number(v)>100){$("error").textContent="Please enter valid marks between 0 and 100";$("result").style.display="none";return false}
+  marks.push(Number(v));total+=Number(v);
+ }
+ let percent=total/5;
+ let grade=percent>=90?"A+":percent>=80?"A":percent>=70?"B":percent>=60?"C":percent>=50?"D":percent>=40?"E":"F";
+ let pass=marks.every(m=>m>=40);
+ $("error").textContent="";$("total").textContent=total;$("percentage").textContent=percent.toFixed(2)+" %";
+ $("grade").textContent=grade;$("status").textContent=pass?"PASS":"FAIL";$("status").className=pass?"pass":"fail";
+ $("result").style.display="block";
+ return false;
+}
+</script>
+</body>
+</html>

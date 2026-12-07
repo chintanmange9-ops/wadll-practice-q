@@ -1,0 +1,11 @@
+CREATE DATABASE IF NOT EXISTS food_db;
+USE food_db;
+DROP TABLE IF EXISTS orders,items,customers,categories;
+CREATE TABLE categories(id INT AUTO_INCREMENT PRIMARY KEY,name VARCHAR(100) NOT NULL);
+CREATE TABLE items(id INT AUTO_INCREMENT PRIMARY KEY,name VARCHAR(100) NOT NULL,price DECIMAL(8,2) NOT NULL,category_id INT NOT NULL,FOREIGN KEY(category_id) REFERENCES categories(id) ON DELETE CASCADE);
+CREATE TABLE customers(id INT AUTO_INCREMENT PRIMARY KEY,name VARCHAR(100) NOT NULL,phone VARCHAR(10) NOT NULL);
+CREATE TABLE orders(id INT AUTO_INCREMENT PRIMARY KEY,customer_id INT NOT NULL,item_id INT NOT NULL,quantity INT NOT NULL,status VARCHAR(20) NOT NULL DEFAULT 'Pending',FOREIGN KEY(customer_id) REFERENCES customers(id) ON DELETE CASCADE,FOREIGN KEY(item_id) REFERENCES items(id) ON DELETE CASCADE);
+INSERT INTO categories(name) VALUES('Starters'),('Main Course'),('Desserts');
+INSERT INTO items(name,price,category_id) VALUES('Paneer Tikka',180,1),('Veg Biryani',250,2),('Gulab Jamun',90,3);
+INSERT INTO customers(name,phone) VALUES('Rohan Jain','9876501234'),('Anjali Gupta','9823012345');
+INSERT INTO orders(customer_id,item_id,quantity,status) VALUES(1,2,2,'Delivered'),(2,1,1,'Pending');

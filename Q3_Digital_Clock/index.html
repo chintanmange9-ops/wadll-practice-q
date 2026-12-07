@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Digital Clock</title>
+<style>
+body{font-family:Arial;background:#111;color:#0f0;text-align:center;padding-top:60px}
+h1{letter-spacing:2px}
+#clock{font-size:55px;font-family:monospace;font-weight:bold;margin:25px}
+button{padding:8px 14px;margin:6px;background:#333;color:#fff;border:1px solid #0f0;cursor:pointer}
+button:hover{background:#0f0;color:#111}
+</style>
+</head>
+<body>
+<h1>Digital Clock</h1>
+<div id="clock"></div>
+<button onclick="format=true;show()">12 Hour</button>
+<button onclick="format=false;show()">24 Hour</button>
+<script>
+const $=id=>document.getElementById(id);
+let format=true;
+function show(){
+ let d=new Date(),h=d.getHours(),m=d.getMinutes(),s=d.getSeconds();
+ let ampm=h>=12?"PM":"AM";
+ if(format)h=h%12||12;
+ let time=(format?h:String(h).padStart(2,"0"))+":"+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+ $("clock").textContent=format?time+" "+ampm:time;
+}
+setInterval(show,1000);
+show();
+</script>
+</body>
+</html>

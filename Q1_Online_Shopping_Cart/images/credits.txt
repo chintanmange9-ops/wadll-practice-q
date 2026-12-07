@@ -1,0 +1,15 @@
+Product images used on this page
+=================================
+
+All six images were downloaded from Wikimedia Commons (free / openly licensed).
+Author and license details are shown on each file page.
+
+  headphones.jpg  ->  https://commons.wikimedia.org/wiki/File:Headphones_on_white_background.jpg
+  keyboard.jpg    ->  https://commons.wikimedia.org/wiki/File:Computer_keyboard_with_QWERTZ_layout.jpg
+  mouse.jpg       ->  https://commons.wikimedia.org/wiki/File:A_wireless_computer_mouse.jpg
+  monitor.jpg     ->  https://commons.wikimedia.org/wiki/File:Computer_monitor_screen_image_simulated.jpg
+  speaker.jpg     ->  https://commons.wikimedia.org/wiki/File:P21653A_loudspeaker_-_front_view.jpg
+  pendrive.jpg    ->  https://commons.wikimedia.org/wiki/File:Supertalent_USB-Stick.jpg
+
+If you need to replace a picture, just keep the same file name in this folder
+and the page will use the new image automatically.

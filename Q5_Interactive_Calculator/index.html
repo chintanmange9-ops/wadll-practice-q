@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Interactive Calculator</title>
+<style>
+body{font-family:Arial;margin:20px;background:#f2f2f2;text-align:center}
+form{background:#fff;border:1px solid #ccc;padding:15px;max-width:300px;margin:auto;text-align:left}
+label{display:block;margin-top:8px}
+input,select{width:100%;padding:6px;box-sizing:border-box}
+button{margin-top:12px;padding:8px 14px;background:#06c;color:#fff;border:0;cursor:pointer}
+button:hover{background:#048}
+#welcome,#selected{color:#06c}
+#result{font-weight:bold;font-size:18px}
+</style>
+</head>
+<body onload="$('welcome').textContent='Welcome to Simple Calculator'">
+<h1>Simple Calculator</h1>
+<p id="welcome"></p>
+<form onsubmit="return false">
+<label>First Number</label><input id="a">
+<label>Second Number</label><input id="b">
+<label>Operation</label>
+<select id="op" onchange="$('selected').textContent='Selected operation: '+this.options[this.selectedIndex].text">
+<option value="+">Addition</option>
+<option value="-">Subtraction</option>
+<option value="*">Multiplication</option>
+<option value="/">Division</option>
+</select>
+<p id="selected"></p>
+<button onclick="calc()">Calculate</button>
+</form>
+<p id="result"></p>
+<script>
+const $=id=>document.getElementById(id);
+function calc(){
+ let a=Number($("a").value),b=Number($("b").value),op=$("op").value;
+ if(op==="/"&&b===0){$("result").textContent="Error: Division by zero is not allowed.";return}
+ let answer=op==="+"?a+b:op==="-"?a-b:op==="*"?a*b:a/b;
+ $("result").textContent="Result: "+answer;
+}
+</script>
+</body>
+</html>

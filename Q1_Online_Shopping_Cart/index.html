@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Online Shopping Cart</title>
+<style>
+body{font-family:Arial;margin:20px;background:#f2f2f2}
+h1{text-align:center;color:#2c3e50}
+.products{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.card{background:#fff;border:1px solid #ccc;border-radius:6px;padding:10px;width:170px;text-align:center}
+.card img{width:100%;height:110px;object-fit:cover}
+.card button{padding:6px 10px;background:#2c3e50;color:#fff;border:0;border-radius:4px;cursor:pointer}
+.card button:hover{background:#27ae60}
+table{width:100%;border-collapse:collapse;margin-top:10px}
+th,td{border:1px solid #ccc;padding:6px;text-align:left}
+</style>
+</head>
+<body>
+<h1>Online Shopping Cart</h1>
+<div class="products">
+<div class="card"><img src="images/headphones.jpg"><p>Headphones<br>&#8377; 1500</p><button onclick="add('Headphones',1500)">Add to Cart</button></div>
+<div class="card"><img src="images/keyboard.jpg"><p>Keyboard<br>&#8377; 1200</p><button onclick="add('Keyboard',1200)">Add to Cart</button></div>
+<div class="card"><img src="images/mouse.jpg"><p>Mouse<br>&#8377; 800</p><button onclick="add('Mouse',800)">Add to Cart</button></div>
+<div class="card"><img src="images/monitor.jpg"><p>Monitor<br>&#8377; 6000</p><button onclick="add('Monitor',6000)">Add to Cart</button></div>
+<div class="card"><img src="images/speaker.jpg"><p>Speaker<br>&#8377; 2500</p><button onclick="add('Speaker',2500)">Add to Cart</button></div>
+<div class="card"><img src="images/pendrive.jpg"><p>Pen Drive<br>&#8377; 700</p><button onclick="add('Pen Drive',700)">Add to Cart</button></div>
+</div>
+<h2>Cart</h2>
+<table><tr><th>Product</th><th>Price</th><th>Qty</th><th>Subtotal</th></tr><tbody id="cart"></tbody></table>
+<p>Total: &#8377; <span id="total">0</span></p>
+<p>Discount (10%): &#8377; <span id="discount">0</span></p>
+<p><b>Payable: &#8377; <span id="payable">0</span></b></p>
+<button onclick="cart={};show()">Clear Cart</button>
+<script>
+const $=id=>document.getElementById(id);
+let cart={};
+function add(name,price){cart[name]=cart[name]?{price:price,qty:cart[name].qty+1}:{price:price,qty:1};show()}
+function show(){let total=0,rows="";for(let name in cart){let item=cart[name],sub=item.price*item.qty;total+=sub;rows+="<tr><td>"+name+"</td><td>"+item.price+"</td><td>"+item.qty+"</td><td>"+sub+"</td></tr>"}let discount=total>5000?total*0.1:0;$("cart").innerHTML=rows;$("total").textContent=total;$("discount").textContent=discount;$("payable").textContent=total-discount}
+</script>
+</body>
+</html>

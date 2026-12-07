@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Library Management</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Library Management</h1>
+
+<div class="box">
+    <h2>Books</h2>
+    <form onsubmit="saveBook(event)">
+        <label>Title</label>
+        <input id="bTitle">
+        <label>Author</label>
+        <input id="bAuthor">
+        <button>Save Book</button>
+    </form>
+    <table>
+        <thead><tr><th>ID</th><th>Title</th><th>Author</th><th>Action</th></tr></thead>
+        <tbody id="books"></tbody>
+    </table>
+</div>
+
+<div class="box">
+    <h2>Members</h2>
+    <form onsubmit="saveMember(event)">
+        <label>Name</label>
+        <input id="mName">
+        <label>Email</label>
+        <input id="mEmail">
+        <button>Save Member</button>
+    </form>
+    <table>
+        <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Action</th></tr></thead>
+        <tbody id="members"></tbody>
+    </table>
+</div>
+
+<div class="box">
+    <h2>Loans</h2>
+    <form onsubmit="saveLoan(event)">
+        <label>Book</label>
+        <select id="lBook"></select>
+        <label>Member</label>
+        <select id="lMember"></select>
+        <label>Issue Date</label>
+        <input type="date" id="lIssue">
+        <label>Return Date</label>
+        <input type="date" id="lReturn">
+        <button>Save Loan</button>
+    </form>
+    <table>
+        <thead><tr><th>ID</th><th>Book</th><th>Member</th><th>Issue</th><th>Return</th><th>Action</th></tr></thead>
+        <tbody id="loans"></tbody>
+    </table>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
