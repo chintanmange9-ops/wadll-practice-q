@@ -2,7 +2,14 @@ const express = require("express");
 const mysql = require("mysql2");
 const app = express();
 app.use(express.json());
-const db = mysql.createPool({ host: "localhost", user: "root", password: "", database: "student_db", dateStrings: true });
+const db = mysql.createPool({
+  host: process.env.DB_HOST || "localhost",
+  port: process.env.DB_PORT || 3306,
+  user: process.env.DB_USER || "root",
+  password: process.env.DB_PASSWORD || "",
+  database: process.env.DB_NAME || "student_db",
+  dateStrings: true
+});
 const TITLE = "Student Records";
 const T = {
   students: { key: "student_id", cols: ["name", "email", "course", "contact"], email: "email", phone: "contact" }

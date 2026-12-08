@@ -2,7 +2,14 @@ const express = require("express");
 const mysql = require("mysql2");
 const app = express();
 app.use(express.json());
-const db = mysql.createPool({ host: "localhost", user: "root", password: "", database: "employee_db", dateStrings: true });
+const db = mysql.createPool({
+  host: process.env.DB_HOST || "localhost",
+  port: process.env.DB_PORT || 3306,
+  user: process.env.DB_USER || "root",
+  password: process.env.DB_PASSWORD || "",
+  database: process.env.DB_NAME || "employee_db",
+  dateStrings: true
+});
 const TITLE = "Employee Management";
 const T = {
   employees: { key: "emp_id", cols: ["name", "department", "designation", "salary", "email"], email: "email", search: "department" }
